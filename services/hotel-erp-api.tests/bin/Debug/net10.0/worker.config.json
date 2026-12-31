@@ -1,0 +1,10 @@
+{
+  "description": {
+    "language": "dotnet-isolated",
+    "extensions": [ ".dll" ],
+    "defaultExecutablePath": "dotnet",
+    "defaultWorkerPath": "HotelErp.Api.dll",
+    "workerIndexing": "true",
+    "canUsePlaceholder": true
+  }
+}

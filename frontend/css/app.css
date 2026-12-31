@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+body { font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
+.font-display { font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
+
+.sticky-thead th { position: sticky; top: 0; z-index: 20; }
+.sticky-col { position: sticky; left: 0; z-index: 10; }
+
+/* Leave KPI colors */
+.leave-kpi-entitled { color: #10b981 !important; }
+.leave-kpi-used { color: #f59e0b !important; }
+.leave-kpi-sick-used { color: #fb923c !important; }
+.leave-kpi-ul-used { color: #f43f5e !important; }
+.leave-kpi-remaining { color: #818cf8 !important; }
+.leave-kpi-total { color: #0f172a !important; }
+.dark .leave-kpi-total,
+html.dark .leave-kpi-total { color: #ffffff !important; }
+.leave-kpi-remaining-balance { color: #22c55e !important; }
+
+/* Hidden legacy widgets */
+[data-leave-census],
+#leave-census-card,
+.leave-census-card,
+[data-ul-alert],
+#ul-overage-banner,
+.ul-overage-banner {
+  display: none !important;
+}
+
+/* Dark mode select contrast */
+.dark select,
+html.dark select,
+[data-theme="dark"] select,
+.dark select option,
+html.dark select option,
+[data-theme="dark"] select option {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+/* Loans form selects */
+#view-loans select {
+  min-height: 42px;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+.dark #view-loans select,
+html.dark #view-loans select,
+.dark #view-loans select option,
+html.dark #view-loans select option {
+  color: #f8fafc !important;
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+#loan-emp,
+#loan-type {
+  display: block !important;
+  width: 100% !important;
+  min-width: 180px !important;
+  min-height: 42px !important;
+  padding: 8px 12px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+}
+.dark #loan-emp,
+.dark #loan-type,
+html.dark #loan-emp,
+html.dark #loan-type {
+  color: #f8fafc !important;
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+#leaves-summary-panel .num { font-variant-numeric: tabular-nums; }
+#leaves-summary-panel table th,
+#leaves-summary-panel table td { white-space: nowrap; }
+
+/* Hide floating branch widget when not on branch view */
+body:not([data-active-tab*="branch"]):not([data-page*="branch"]) [id*="branch-table"],
+body:not([data-active-tab*="branch"]):not([data-page*="branch"]) [class*="branch-widget"],
+body:not([data-active-tab*="branch"]):not([data-page*="branch"]) .fixed.bottom-0.left-0,
+body:not([data-active-tab*="branch"]):not([data-page*="branch"]) .fixed.bottom-2.left-2,
+body:not([data-active-tab*="branch"]):not([data-page*="branch"]) .fixed.bottom-4.left-4 {
+  display: none !important;
+}
+
+/* Print layout */
+@media print {
+  * { box-shadow: none !important; text-shadow: none !important; }
+  body > *:not(.printing-active-modal) { display: none !important; }
+  body.printing-page .no-print,
+  body.printing-page aside,
+  body.printing-page header,
+  body.printing-page #toast,
+  body.printing-page #login-screen,
+  body.printing-page #lock-screen,
+  body.printing-page #sidebar-backdrop { display: none !important; }
+  body.printing-page { background: #fff !important; color: #000 !important; margin: 0 !important; padding: 0 !important; }
+  body.printing-modal > *:not(#print-portal) { display: none !important; }
+  #print-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    background: #fff !important;
+    color: #000 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .print-only-container {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+table, th, td, input, select, textarea { unicode-bidi: plaintext; }
+
+/* Keep native date controls and formatted date text left-to-right. */
+input[type="date"],
+input[type="month"],
+input[type="time"],
+.date-ltr {
+  direction: ltr !important;
+  unicode-bidi: embed !important;
+  text-align: left;
+}

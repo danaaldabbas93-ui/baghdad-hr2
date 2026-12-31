@@ -1,0 +1,128 @@
+@baseUrl = http://localhost:7071/api
+@token = {{$dotenv HOTEL_ERP_API_TOKEN}}
+@contentType = application/json
+
+### Health
+GET {{baseUrl}}/health
+Accept: application/json
+
+### OpenAPI
+GET {{baseUrl}}/openapi.json
+Accept: application/json
+
+### Log in
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "email": "{{$dotenv HOTEL_ERP_LOGIN_EMAIL}}",
+  "password": "{{$dotenv HOTEL_ERP_LOGIN_PASSWORD}}"
+}
+
+### Current user
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Search reservations
+GET {{baseUrl}}/reservations?limit=50&offset=0
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Create reservation
+# @name createReservation
+POST {{baseUrl}}/reservations
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "guestName": "Sample Guest",
+  "roomType": "Deluxe King",
+  "checkInDate": "2099-01-01",
+  "checkOutDate": "2099-01-03",
+  "adults": 1,
+  "children": 0,
+  "rate": 118,
+  "channel": "Direct"
+}
+
+### Check in reservation
+# @name checkIn
+POST {{baseUrl}}/reservations/{{createReservation.response.body.$.reservation.id}}/check-in
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "identityDocumentType": "Passport",
+  "identityDocumentNumber": "REPLACE_WITH_TEST_DOCUMENT",
+  "paymentMethod": "Card"
+}
+
+### Check out reservation
+POST {{baseUrl}}/reservations/{{createReservation.response.body.$.reservation.id}}/check-out
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "folioId": "{{checkIn.response.body.$.folio.id}}",
+  "paymentMethod": "Card"
+}
+
+### Room and housekeeping status
+GET {{baseUrl}}/rooms/status
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Post POS charge
+POST {{baseUrl}}/pos/postings
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "folioId": "{{checkIn.response.body.$.folio.id}}",
+  "outlet": "Levantine Restaurant",
+  "item": "Dinner",
+  "amount": 48,
+  "currency": "JOD"
+}
+
+### Run night audit
+POST {{baseUrl}}/night-audit/run
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "auditDate": "2026-12-28"
+}
+
+### Dashboard KPIs
+GET {{baseUrl}}/dashboard/kpis
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Queue channel synchronization
+POST {{baseUrl}}/channel-sync/run
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "scope": "all"
+}
+
+### Occupancy report
+GET {{baseUrl}}/reports/occupancy?from=2026-12-01&to=2026-12-28
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Create maintenance work order
+POST {{baseUrl}}/maintenance/work-orders
+Authorization: Bearer {{token}}
+Content-Type: {{contentType}}
+
+{
+  "roomId": "REPLACE_WITH_PROVISIONED_ROOM_ID",
+  "title": "Air conditioning inspection",
+  "description": "Inspect guest room air conditioning.",
+  "priority": "Normal"
+}

@@ -1,0 +1,13 @@
+.env
+**/local.settings.json
+**/user-secrets.json
+node_modules/
+*.log
+*.bak
+*.bak_*
+backups/*.sql
+backups/*.zip
+backups/*.gz
+backups/*.log
+backups/daily/
+backups/monthly/
